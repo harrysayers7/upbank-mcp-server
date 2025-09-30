@@ -9,14 +9,15 @@ from typing import Optional
 
 mcp = FastMCP("UpBank")
 
-UPBANK_API_KEY = os.getenv("UPBANK_API_KEY")
+# Support both UPBANK_API_KEY and UPBANK_API_TOKEN
+UPBANK_API_KEY = os.getenv("UPBANK_API_KEY") or os.getenv("UPBANK_API_TOKEN")
 BASE_URL = "https://api.up.com.au/api/v1"
 
 
 def _make_request(endpoint: str, params: Optional[dict] = None) -> dict:
     """Make authenticated request to UpBank API"""
     if not UPBANK_API_KEY:
-        raise ValueError("UPBANK_API_KEY environment variable not set")
+        raise ValueError("UPBANK_API_KEY or UPBANK_API_TOKEN environment variable not set")
 
     headers = {"Authorization": f"Bearer {UPBANK_API_KEY}"}
     response = httpx.get(f"{BASE_URL}/{endpoint}", headers=headers, params=params)
